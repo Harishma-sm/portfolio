@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harishma S M | Data Analyst Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #0a192f;
+        --nav: #020c1b;
+        --accent: #38bdf8;
+        --purple: #6d28d9;
+        --card: rgba(255, 255, 255, 0.06);
+        --card-hover: rgba(255, 255, 255, 0.1);
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: white;
+        scroll-behavior: smooth;
+      }
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: var(--nav);
+        padding: 15px 0;
+        z-index: 1000;
+      }
+      nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+      nav ul li {
+        margin: 0 18px;
+      }
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      nav ul li a:hover {
+        color: var(--accent);
+      }
+      section {
+        padding: 110px 8%;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        color: var(--accent);
+        margin-bottom: 28px;
+      }
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+      }
+      #home h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+        font-family: "Playfair Display", serif;
+      }
+      #home h3 {
+        color: var(--accent);
+        margin-bottom: 15px;
+        font-size: 20px;
+      }
+      #home p {
+        max-width: 600px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+        color: #cbd5e1;
+        font-family: "DM Sans", sans-serif;
+      }
+      .resume-btn {
+        background: var(--accent);
+        color: var(--bg);
+        padding: 12px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .resume-btn:hover {
+        background: #0ea5e9;
+      }
+      .card {
+        background: var(--card);
+        padding: 22px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+        line-height: 1.75;
+        color: #cbd5e1;
+        font-family: "DM Sans", sans-serif;
+      }
+      .card p {
+        margin-bottom: 8px;
+      }
+      #projects {
+        background: var(--bg);
+      }
+      .filter-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .filter-btn {
+        padding: 7px 18px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        background: transparent;
+        color: #cbd5e1;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition: 0.25s;
+      }
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .filter-btn.active {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: white;
+      }
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .proj-card {
+        background: #112240;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .proj-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+      }
+      .proj-img-placeholder {
+        width: 100%;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+      }
+      .proj-body {
+        padding: 20px;
+      }
+      .proj-tag {
+        display: inline-block;
+        background: var(--purple);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+      .proj-title {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        margin-bottom: 6px;
+        color: white;
+      }
+      .proj-sub {
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 12, 27, 0.92);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        backdrop-filter: blur(6px);
+      }
+      .overlay.open {
+        display: flex;
+      }
+      .detail-box {
+        background: #112240;
+        border-radius: 20px;
+        max-width: 680px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: popIn 0.3s ease;
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0.93);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .detail-img-placeholder {
+        width: 100%;
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+        border-radius: 20px 20px 0 0;
+      }
+      .detail-content {
+        padding: 28px;
+      }
+      .detail-tag {
+        display: inline-block;
+        background: var(--purple);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+      }
+      .detail-title {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        margin-bottom: 8px;
+      }
+      .detail-type {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .detail-desc {
+        color: #cbd5e1;
+        line-height: 2;
+        margin-bottom: 20px;
+        font-size: 15px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .detail-list {
+        padding-left: 20px;
+        color: #cbd5e1;
+        line-height: 2;
+        font-size: 15px;
+      }
+      .detail-list li {
+        margin-bottom: 8px;
+      }
+      .detail-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1.5px solid var(--accent);
+        padding: 9px 22px;
+        border-radius: 8px;
+        transition: 0.2s;
+      }
+      .detail-link:hover {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .close-btn {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+      }
+      .close-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .detail-box-wrap {
+        position: relative;
+      }
+      .cert-card {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .cert-card h3 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .cert-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid var(--accent);
+        padding: 6px 14px;
+        border-radius: 6px;
+      }
+      .cert-link:hover {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      #contact p {
+        margin-bottom: 12px;
+        color: #cbd5e1;
+      }
+      #contact a {
+        color: white;
+        text-decoration: none;
+      }
+      #contact a:hover {
+        color: var(--accent);
+      }
+      footer {
+        text-align: center;
+        padding: 24px;
+        background: var(--nav);
+        color: #64748b;
+        font-size: 13px;
+      }
+      @media (max-width: 768px) {
+        nav ul {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        #home h1 {
+          font-size: 32px;
+        }
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- HOME -->
+    <section id="home">
+      <h1>Hello, I'm</h1>
+      <h1>Harishma S M</h1>
+      <h3>Aspiring Data Analyst</h3>
+
+      <p>
+        Passionate about turning raw data into actionable insights to support
+        data-driven decision making.
+      </p>
+
+      <a
+        href="https://drive.google.com/file/d/198DnPB1GBDPITVqPnq_EDMq33bMg27A1/view?usp=drivesdk"
+        class="resume-btn"
+        target="_blank"
+        >View Resume</a
+      >
+    </section>
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">Professional Summary</h2>
+      <div class="card">
+        Results Driven Entry-level Data Analyst with hands-on experience in
+        Python, SQL, Excel and Power BI. Skilled in data cleaning, exploratory
+        data analysis and dashboard development to generate actionable business
+        insights. Experienced in academic projects and self-driven learning,
+        applying analytical and technical skills to real-world datasets. Eager
+        to contribute analytical and technical skills to help organizations make
+        informed and data-backed decisions to solve real-world business
+        challenges.
+      </div>
+    </section>
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="card">
+        <p><strong>Programming:</strong> Python, SQL</p>
+        <p><strong>Libraries:</strong> Pandas, NumPy, Matplotlib, Seaborn</p>
+        <p>
+          <strong>Data Analysis:</strong> Data Cleaning, Exploratory Data
+          Analysis (EDA), Data Visualization
+        </p>
+        <p>
+          <strong>Tools:</strong> Microsoft Excel (Advanced), Power BI, Tableau
+        </p>
+      </div>
+    </section>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="sql">SQL</button>
+        <button class="filter-btn" data-filter="powerbi">Power BI</button>
+        <button class="filter-btn" data-filter="excel">Excel</button>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <!-- Card 1 -->
+        <div
+          class="proj-card"
+          data-tags="python,sql,powerbi"
+          onclick="openProject('ivf')"
+        >
+          <div
+            class="proj-img-placeholder"
+            style="background: linear-gradient(135deg, #0f3460, #16213e)"
+          >
+            🧬
+          </div>
+          <div class="proj-body">
+            <span class="proj-tag">Python · SQL · Power BI</span>
+            <div class="proj-title">Fertility Insights: IVF Monitoring</div>
+            <div class="proj-sub">Academic Project</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="proj-card"
+          data-tags="excel"
+          onclick="openProject('student')"
+        >
+          <div
+            class="proj-img-placeholder"
+            style="background: linear-gradient(135deg, #064e3b, #065f46)"
+          >
+            📊
+          </div>
+          <div class="proj-body">
+            <span class="proj-tag">Excel</span>
+            <div class="proj-title">Student Performance Analysis</div>
+            <div class="proj-sub">Academic Project</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="proj-card"
+          data-tags="powerbi"
+          onclick="openProject('sales')"
+        >
+          <div
+            class="proj-img-placeholder"
+            style="background: linear-gradient(135deg, #1e1b4b, #312e81)"
+          >
+            📈
+          </div>
+          <div class="proj-body">
+            <span class="proj-tag">Power BI</span>
+            <div class="proj-title">Sales Insights Dashboard</div>
+            <div class="proj-sub">Self-Driven Project</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROJECT DETAIL OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closeIfOutside(event)">
+      <div class="detail-box-wrap">
+        <div class="detail-box" id="detailBox">
+          <!-- JS fills content here -->
+        </div>
+        <button class="close-btn" onclick="closeProject()">✕</button>
+      </div>
+    </div>
+    <!-- CERTIFICATIONS -->
+    <section id="certificates">
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-card">
+        <h3>Professional Program in Data Analytics — 360DigiTMG</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1W-h3Km4gTq7E_h3mI_OJxyZYp5DoNGTw/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>Python Programming Certification</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1VNPARroarjH6YvQ25ZNqmEDO0Fbw3jhI/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>SQL for Data Analysis</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1zNxsV1id90u5crYo24uh2fEPsqU3DOeb/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>Data Visualization using Power BI</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1pye9bqri0T6fpteNij49Hu8iesQm_NvW/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>Certificate Course on Advanced Excel</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1u08jhntkUfQLVLimsHUc5kwjIp5I-33W/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>Data Visualization using Tableau</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/1572s3A_V3NNQyBaYtCbheNSKJ7mrrMhl/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+      <div class="cert-card">
+        <h3>Advanced Excel — FITA Academy</h3>
+        <a
+          class="cert-link"
+          href="https://drive.google.com/file/d/18ymQzGb3DQVRDGC9BCMOetpCmJBtvM2h/view?usp=drivesdk"
+          target="_blank"
+          >📜 View</a
+        >
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p>
+        📧
+        <a href="mailto:harishmasm2004@gmail.com">harishmasm2004@gmail.com</a>
+      </p>
+      <p>
+        🔗
+        <a href="https://www.linkedin.com/in/harishma-s-m" target="_blank"
+          >linkedin.com/in/harishma-s-m</a
+        >
+      </p>
+    </section>
+    <footer>
+      <p>© 2026 Harishma S M | Data Analyst Portfolio</p>
+    </footer>
+    <script>
+      // PROJECT CONTENT
+      const projects = {
+        ivf: {
+          emoji: "🧬",
+          bg: "linear-gradient(135deg,#0f3460,#16213e)",
+          cover:
+            "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80",
+          tag: "Python · SQL · Power BI",
+          title: "Fertility Insights: Data-Driven IVF Monitoring",
+          type: "Academic Project",
+          content: `
+                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Overview:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                    <p>Analyzed IVF treatment data to identify patterns and factors influencing fertility success rates and improve decision-making in Assisted Reproductive Technology (ART) procedures.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Problem Statement:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                    <p>Despite increasing IVF demand globally, success rates remain around 30–35% per cycle. Variability in embryo grading and delayed outcome insights create challenges in embryo selection and treatment efficiency.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Tools Used:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                    <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                      <li>Python</li>
+                                                                                                                                                                                                                                                                                                                                                                                                        <li>SQL</li>
+                                                                                                                                                                                                                                                                                                                                                                                                          <li>Power BI</li>
+                                                                                                                                                                                                                                                                                                                                                                                                            <li>Excel</li>
+                                                                                                                                                                                                                                                                                                                                                                                                            </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                            <br>
+                                                                                                                                                                                                                                                                                                                                                                                                            <p><strong>Methodology:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                            <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                              <li>Cleaned and transformed data using Python and SQL.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                <li>Performed exploratory data analysis on treatment outcomes.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                  <li>Built visualizations to monitor IVF trends.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                  </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                  <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                  <p><strong>Key Insights:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                  <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                    <li>Identified factors influencing IVF success rates.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <li>Observed patterns in patient demographics and treatment outcomes.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                      </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Visualization:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p>Developed an interactive dashboard using Microsoft Power BI to visualize IVF success trends and treatment outcomes.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Conclusion:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p>The analysis demonstrated how data-driven insights can support better embryo selection and improve IVF treatment monitoring.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Privacy Note:</strong> All data is protected under an NDA and cannot be shared publicly.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                      <p><a class="detail-link" href="https://drive.google.com/file/d/1-5YEe4Xnvve-gOG9oZjo-3jTfDvr22j-/view?usp=drivesdk" target="_blank">📜 View Certificate</a></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                      `,
+        },
+
+        student: {
+          emoji: "📊",
+          bg: "linear-gradient(135deg,#064e3b,#065f46)",
+          cover:
+            "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+          tag: "Excel",
+          title: "Student Performance Analysis",
+          type: "Academic Project",
+          content: `
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Overview:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>Analyzed student academic performance data using Microsoft Excel to identify key factors influencing exam results, including study hours, attendance, and GPA.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Problem Statement:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>Determine how study hours, attendance, and previous GPA affect student exam performance and help educators identify at-risk students early.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Dataset:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>Student records including Gender, Study Hours, Attendance %, Previous GPA, Current GPA, Exam Score, and Performance Category (High / Average / Low).</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p><strong>Tools Used:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li>Microsoft Excel</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          <li>Pivot Tables</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>Charts</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                              <li>Conditional Formatting</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <li>Formulas (IF, VLOOKUP, HLOOKUP, CORREL, AVERAGE, MIN, MAX)</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p><strong>Methodology:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <li>Cleaned data — removed blanks, fixed formatting, validated numeric fields.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <li>Created calculated columns — Performance Score, Category, GPA Improvement.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <li>Used CORREL, HLOOKUP, Regression, VLOOKUP, and IF formulas for analysis.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li>Built Pivot Tables and charts for visual exploration.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <li>Designed an interactive dashboard with KPI cards and Top 5 / Bottom 5 performers.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p><strong>Key Insights:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>Study hours had the strongest impact — correlation of +0.82 with exam score.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <li>Students above 90% attendance consistently scored higher.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <li>Previous GPA was the most reliable predictor of current performance.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <li>Students studying under 5 hours/day mostly fell in the Low category.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <li>No significant performance gap between male and female students.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Visualization:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>Interactive Excel dashboard with KPI cards, scatter plot, bar chart, line chart, pie chart, and Pivot Table summaries.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Conclusion:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>This project demonstrates end-to-end data analysis using Excel — from data cleaning to an interactive dashboard. Study hours and attendance were the key performance drivers.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    `,
+        },
+
+        sales: {
+          emoji: "📈",
+          bg: "linear-gradient(135deg,#1e1b4b,#312e81)",
+          cover:
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+          tag: "Power BI",
+          title: "Sales Insights Dashboard",
+          type: "Self-Driven Project",
+          content: `
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Overview:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>This project analyzes a sales dataset using Power BI to understand sales trends, profitability, and regional performance. It covers the complete analytics lifecycle — data cleaning, DAX measures, data modeling, and an interactive dashboard.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Problem Statement:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>The raw sales data contained duplicate order records and inconsistent text formatting that made it unreliable for decision making. The goal was to clean the data, calculate key business KPIs, and build an interactive Power BI dashboard to support management decisions on sales strategy and inventory planning.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Dataset:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>Sales transaction records including OrderID, Date, Region, Product, Category, Sales, Quantity, Profit. </p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p><strong>Tools Used:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <li>Power BI Desktop</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li>Power Query (ETL)</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <li>DAX (measures & KPIs)</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p><strong>Methodology:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>Cleaned data — removed duplicate, fixed data types, trimmed text fields, capitalized each word, renamed columns for clarity.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <li>Created DAX Measures — Total Sales, Total Profit, Profit Margin, Total Orders, Total Quantity.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </li>Dashboard Design — KPI cards, bar charts, donut chart, line chart, slicers for Category and Month.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p><strong>Key Insights:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <li>North region recorded the highest total sales at 135K</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <li>Electronics was the top revenue category — Laptop (85K) and Monitor (30K) led sales</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <li>Appliances had the highest profit margin at 21.4% — highest efficiency despite smallest sales volume</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li>Sales peaked in February then declined steadily through March, April, and May — indicating a seasonal pattern</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <li>Duplicate were detected and removed before analysis.</li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p><strong>Visualization:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>Interactive Power BI dashboard with KPI cards (Total Sales 295K, Total Profit 49K, Profit Margin 14%, Total Orders 25), Sales by Region bar chart, Sum of Sales by Product bar chart, Count of Products by Region donut chart, Sales Trend by Month line chart, dynamic slicers for Category and Month.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <br>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p><strong>Conclusion:</strong></p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>This project demonstrates a complete Power BI analytics workflow — from identifying and fixing real data quality issues in Power Query through DAX measure creation to delivering a clean interactive dashboard. Laptop was the top-selling product, North led all regions, and Appliances proved to be the most profitable category.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          `,
+        },
+      };
+
+      // OPEN PROJECT FUNCTION
+      function openProject(key) {
+        const project = projects[key];
+        const detailBox = document.getElementById("detailBox");
+
+        detailBox.innerHTML = `
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <div class="detail-img-placeholder" style="background:url('${project.cover}') center/cover no-repeat;"></div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <div class="detail-content">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <span class="detail-tag">${project.tag}</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <h2 class="detail-title">${project.title}</h2>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="detail-type">${project.type}</div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <div class="detail-desc">${project.content}</div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        `;
+
+        document.getElementById("overlay").classList.add("open");
+      }
+
+      // CLOSE PROJECT
+      function closeProject() {
+        document.getElementById("overlay").classList.remove("open");
+      }
+
+      // CLOSE IF CLICKED OUTSIDE BOX
+      function closeIfOutside(e) {
+        if (e.target.id === "overlay") closeProject();
+      }
+
+      // FILTER BUTTONS
+      const filterBtns = document.querySelectorAll(".filter-btn");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.dataset.filter;
+
+          const projectCards = document.querySelectorAll(".proj-card");
+
+          projectCards.forEach((p) => {
+            if (filter === "all") p.style.display = "block";
+            else if (p.dataset.tags.includes(filter)) p.style.display = "block";
+            else p.style.display = "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
